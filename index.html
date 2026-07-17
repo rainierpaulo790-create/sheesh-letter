@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Napaka bangis na sulat</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e7,#fff0f6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+/* Floating Hearts */
+
+.heart{
+    position:absolute;
+    color:#ff5b93;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+@keyframes pop{
+
+    0%{
+        transform:scale(0);
+        opacity:0;
+    }
+
+    70%{
+        transform:scale(1.15);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+/* Envelope */
+
+#envelope{
+    font-size:120px;
+    cursor:pointer;
+    transition:.3s;
+    user-select:none;
+}
+
+#envelope:hover{
+    transform:scale(1.1);
+}
+
+/* Letter */
+
+#letter{
+    display:none;
+    width:500px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    text-align:center;
+}
+
+#letter h1{
+    color:#ff5b93;
+    margin-bottom:15px;
+}
+
+#letter p{
+    line-height:1.7;
+    color:#555;
+}
+.cat{
+    position:fixed;
+    width:120px;
+    z-index:10;
+    pointer-events:none;
+
+    display:none;
+    animation:pop .5s ease;
+}
+.cat1{
+    width:100px;
+    top:10px;
+    left:10px;
+}
+
+.cat2{
+    width:100px;
+    top:10px;
+    right:10px;
+}
+
+.cat3{
+    width:100px;
+    bottom:10px;
+    left:10px;
+}
+
+.cat4{
+    width:100px;
+    bottom:10px;
+    right:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="envelope" onclick="openLetter()">
+💌
+</div>
+
+<div id="letter">
+
+<h1>hi beh galing ko no</h1>
+
+<p>
+
+actually, about kanina or kagabi
+    kung kailan ko man to sinend.
+    im lowering my pride, im not
+    on defensive na, your not being
+    an oa, maybe i did said something
+    na na bother ka kaya ka nag react
+    ng ganun? so im sorry
+
+    ps: gago ilang oras ko inayos tong
+    web na to, dami error amp
+</p>
+
+</div>
+
+<script>
+
+// Floating hearts
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML=Math.random()>0.5?"❤":"💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDuration=(5+Math.random()*7)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+// Open Letter
+
+function openLetter(){
+
+    document.getElementById("envelope").style.display="none";
+    document.getElementById("letter").style.display="block";
+
+    document.querySelectorAll(".cat").forEach(cat=>{
+        cat.style.display="block";
+    });
+
+    const meow = document.getElementById("meow");
+    meow.currentTime = 1;
+    meow.play();
+
+}
+
+</script>
+<img src="images/bruh_cat.png" class="cat cat1">
+
+<img src="images/cry_cat.png" class="cat cat2">
+
+<img src="images/cry_meme.png" class="cat cat3">
+
+<img src="images/owlcat.png" class="cat cat4">
+
+<audio id="meow">
+    <source src="meow.mp3" type="audio/mpeg">
+</audio>
+
+</audio>
+</body>
+</html>
